@@ -15,8 +15,10 @@ const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER;
 const twilioSmsTo = process.env.TWILIO_SMS_TO;
 
 const twilioClient =
-  twilioAccountSid && twilioApiKey && twilioApiSecret
-    ? twilio(twilioAccountSid, twilioApiKey, twilioApiSecret!)
+  twilioApiKey && twilioApiSecret && twilioAccountSid
+    ? twilio(twilioApiKey, twilioApiSecret, {
+        accountSid: twilioAccountSid,
+      })
     : null;
 
 async function sendSmsNotification(message: string) {
