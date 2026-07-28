@@ -3,13 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import {
+  ArrowUpRight,
+  Building2,
+  ChevronRight,
+  CircleHelp,
+  Mail,
+  Phone,
+  Sparkles,
+} from "lucide-react";
+import SiteShell from "@/components/site-shell";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type {
+  FaqItem,
   ProcessItem,
+  ProjectItem,
   ServiceItem,
   StatItem,
 } from "@/lib/landing-data";
@@ -19,6 +29,11 @@ type LandingClientProps = {
   stats: StatItem[];
   process: ProcessItem[];
   highlights: string[];
+  sectors: string[];
+  projects: ProjectItem[];
+  clients: string[];
+  marqueeTerms: string[];
+  faqs: FaqItem[];
 };
 
 export default function LandingClient({
@@ -26,15 +41,14 @@ export default function LandingClient({
   stats,
   process,
   highlights,
+  sectors,
+  projects,
+  clients,
+  marqueeTerms,
+  faqs,
 }: LandingClientProps) {
   const reduceMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const enableMotion = mounted && !reduceMotion;
+  const enableMotion = !reduceMotion;
 
   const fade: Variants = {
     hidden: { opacity: 0, y: 18 },
@@ -51,406 +65,363 @@ export default function LandingClient({
   };
 
   return (
-    <div key={enableMotion ? "motion" : "static"} className="bg-white text-slate-950">
-      <div className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(15,23,42,0.06),transparent_55%),radial-gradient(circle_at_80%_0%,rgba(148,163,184,0.18),transparent_40%)]"
-        />
-        <header className="relative z-10">
-          <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white">
-                <Image
-                  src="/logo.svg"
-                  alt="Digital Twin Studios logo"
-                  width={40}
-                  height={40}
-                />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Digital Twin Studios
-                </p>
-                <p className="text-sm text-slate-700">
-                  BIM, CAD, and digital twin delivery
-                </p>
-              </div>
-            </div>
-            <div className="hidden items-center gap-6 text-sm text-slate-600 md:flex">
-              <Link href="#services" className="transition hover:text-slate-900">
-                Services
-              </Link>
-              <Link href="#process" className="transition hover:text-slate-900">
-                Process
-              </Link>
-              <Link href="#contact" className="transition hover:text-slate-900">
-                Contact
-              </Link>
-              <Link
-                href="#contact"
-                className={cn(
-                  buttonVariants(),
-                  "bg-slate-950 text-white hover:bg-black"
-                )}
-              >
-                Book a Discovery Call
-              </Link>
-            </div>
-          </nav>
-        </header>
-
-        <main>
-          <section className="relative z-10 mx-auto grid w-full max-w-6xl gap-12 px-6 pb-24 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+    <SiteShell services={services} activeNav="home">
+      <main>
+        <section className="relative overflow-hidden">
+          <div
+            className="absolute inset-x-0 top-0 h-[72%]"
+            style={{ backgroundImage: "radial-gradient(circle at top left, rgba(13,148,136,0.16), transparent 60%)" }}
+          />
+          <div className="relative mx-auto grid min-h-190 w-full max-w-7xl gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:px-8">
             <motion.div
               initial={enableMotion ? "hidden" : false}
               animate={enableMotion ? "show" : undefined}
               variants={stagger}
-              className="space-y-6"
+              className="z-10"
             >
-              <motion.div variants={fade} custom={0}>
-                <Badge className="rounded-full border border-slate-200 bg-slate-50 px-4 py-1 text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Construction BIM Studio
-                </Badge>
-              </motion.div>
+              <motion.p
+                variants={fade}
+                className="mb-5 inline-flex rounded-full border border-teal-100 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-teal-700 shadow-sm"
+              >
+                Trusted BIM Delivery Studio
+              </motion.p>
               <motion.h1
                 variants={fade}
                 custom={0.05}
-                className="font-display text-4xl leading-tight text-slate-950 sm:text-5xl lg:text-6xl"
+                className="font-display text-5xl leading-[0.97] tracking-normal sm:text-6xl lg:text-7xl"
               >
-                Minimal, accurate, and build-ready digital twins for
-                construction.
+                Precision BIM Solutions for Smarter Construction & Faster
+                Project Delivery
               </motion.h1>
               <motion.p
                 variants={fade}
                 custom={0.1}
-                className="max-w-xl text-lg text-slate-600"
+                className="mt-6 max-w-2xl text-lg leading-8 text-slate-600"
               >
-                Digital Twin Studios turns field reality into dependable BIM and
-                CAD deliverables that keep beams, MEP, and architectural teams in
-                sync.
+                Digital Twin Studio helps architects, engineers, and
+                contractors deliver coordinated, clash-free building models
+                faster, covering Revit BIM modeling, Scan to BIM, structural
+                detailing, MEP coordination, and CAD documentation.
               </motion.p>
-              <motion.div
-                variants={fade}
-                custom={0.15}
-                className="flex flex-col gap-3 sm:flex-row sm:items-center"
-              >
+              <motion.div variants={fade} custom={0.15} className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/contact-us"
+                  className={cn(buttonVariants({ size: "lg" }), "rounded-full bg-slate-900 px-6 text-white shadow-[0_16px_35px_rgba(15,23,42,0.2)] hover:bg-slate-800")}
+                >
+                  Contact Us
+                  <ArrowUpRight className="size-4" />
+                </Link>
                 <Link
                   href="#services"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "bg-slate-950 text-white"
-                  )}
+                  className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-full border-slate-300 bg-white/80 px-6 shadow-sm")}
                 >
-                  View Services
-                </Link>
-                <Link
-                  href="#contact"
-                  className={buttonVariants({ size: "lg", variant: "outline" })}
-                >
-                  Get a Quote
+                  Explore Services
                 </Link>
               </motion.div>
-              <motion.div
-                variants={fade}
-                custom={0.2}
-                className="grid gap-6 sm:grid-cols-3"
-              >
-                {stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-slate-200 bg-white px-4 py-4"
-                  >
-                    <p className="text-2xl font-semibold text-slate-950">
-                      {stat.value}
-                    </p>
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            </motion.div>
+
+            <motion.div
+              initial={enableMotion ? { opacity: 0, scale: 0.96 } : false}
+              animate={enableMotion ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="relative min-h-125"
+            >
+              <div className="absolute right-0 top-0 h-115 w-full overflow-hidden rounded-[34px] bg-slate-900 shadow-[0_30px_80px_rgba(15,23,42,0.16)] lg:w-[92%]">
+                <Image
+                  src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1500&q=80"
+                  alt="BIM coordination workspace"
+                  fill
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                  className="object-cover"
+                  priority
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/20 bg-white/15 p-4 text-white backdrop-blur">
+                  <p className="text-sm uppercase tracking-[0.22em] text-white/70">
+                    Live Coordination
+                  </p>
+                  <p className="mt-2 font-display text-3xl">
+                    Clash-free handover packages
+                  </p>
+                </div>
+              </div>
+              <div className="absolute bottom-0 left-0 grid w-[82%] gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)] sm:grid-cols-3">
+                {stats.slice(0, 3).map((stat) => (
+                  <div key={stat.label} className="bg-white p-5">
+                    <p className="font-display text-3xl">{stat.value}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#68705f]">
                       {stat.label}
                     </p>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
+          </div>
+        </section>
 
-            <motion.div
-              initial={enableMotion ? { opacity: 0, y: 20 } : false}
-              animate={enableMotion ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="relative"
-            >
-              <motion.div
-                animate={enableMotion ? { y: [0, -8, 0] } : undefined}
-                transition={
-                  enableMotion
-                    ? { duration: 6, repeat: Infinity, ease: "easeInOut" }
-                    : undefined
-                }
-                className="relative overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl shadow-slate-200/50"
-              >
-                <Image
-                  src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80"
-                  alt="Construction coordination model"
-                  width={1400}
-                  height={900}
-                  className="h-[420px] w-full object-cover"
-                  priority
-                />
-              </motion.div>
-              <motion.div
-                initial={enableMotion ? { opacity: 0, x: 40 } : false}
-                animate={enableMotion ? { opacity: 1, x: 0 } : undefined}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="absolute -bottom-8 right-6 w-[80%] rounded-2xl border border-slate-200 bg-white/90 p-4 text-sm text-slate-600 shadow-xl backdrop-blur"
-              >
-                Real-time beam, MEP, and structural coordination with clear QA
-                handovers.
-              </motion.div>
-            </motion.div>
-          </section>
-
-          <section className="border-y border-slate-100 bg-slate-50 py-10">
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-xs uppercase tracking-[0.3em] text-slate-400">
-              <span>Hospitality</span>
-              <span>Commercial</span>
-              <span>Industrial</span>
-              <span>Residential</span>
-              <span>Healthcare</span>
+        <section className="bg-white/80 py-12 shadow-[0_18px_50px_rgba(15,23,42,0.04)]">
+          <div className="mx-auto w-full max-w-7xl px-5 lg:px-8">
+            <div className="mb-7 flex items-center justify-between gap-4">
+              <h2 className="font-display text-2xl text-slate-900">Trusted by Industry Teams</h2>
+              <Link href="#projects" className="hidden text-sm font-semibold text-slate-600 hover:text-slate-900 sm:inline-flex">
+                View More
+                <ChevronRight className="size-4" />
+              </Link>
             </div>
-          </section>
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+              {clients.map((client) => (
+                <div key={client} className="flex h-24 items-center justify-center bg-slate-50 px-5 text-center font-display text-2xl text-slate-600">
+                  {client}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          <section id="services" className="mx-auto w-full max-w-6xl px-6 py-20">
+        <section id="services" className="bg-transparent py-20">
+          <div className="mx-auto w-full max-w-7xl px-5 lg:px-8">
+            <SectionHeading
+              eyebrow="Our BIM Services"
+              title="Precision-driven 3D modeling and design solutions tailored for construction delivery."
+              text="Every service is structured to reduce rework, clarify decisions, and move teams from raw information to build-ready documentation."
+            />
             <motion.div
               initial={enableMotion ? "hidden" : false}
               whileInView={enableMotion ? "show" : undefined}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
               variants={stagger}
+              className="mt-10 grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
             >
-              <motion.div variants={fade} custom={0} className="space-y-4">
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Services
-                </p>
-                <h2 className="font-display text-3xl text-slate-950 sm:text-4xl">
-                  Focused services for high-stakes construction delivery.
-                </h2>
-                <p className="max-w-2xl text-slate-600">
-                  Minimal noise, maximum clarity. We keep models clean and
-                  coordination dependable.
-                </p>
-              </motion.div>
-              <div className="mt-10 grid gap-6 md:grid-cols-2">
-                {services.map((service) => (
-                  <motion.div key={service.title} variants={fade} custom={0.05}>
-                    <Card className="overflow-hidden border-slate-200 bg-white">
-                      <div className="relative h-56">
-                        <Image
-                          src={service.image}
-                          alt={service.title}
-                          fill
-                          sizes="(min-width: 768px) 50vw, 100vw"
-                          className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/10" />
-                      </div>
-                      <div className="space-y-2 p-6">
-                        <h3 className="text-xl font-semibold text-slate-950">
-                          {service.title}
-                        </h3>
-                        <p className="text-sm text-slate-600">
-                          {service.description}
-                        </p>
-                      </div>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
+              {services.map((service, index) => (
+                <motion.div key={service.title} variants={fade}>
+                  <Card className="group h-full rounded-[28px] border-0 bg-white p-0 shadow-[0_20px_55px_rgba(15,23,42,0.06)] ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_80px_rgba(15,23,42,0.12)]">
+                    <div className="relative h-48 overflow-hidden rounded-t-2xl">
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-teal-600 px-3 py-1 text-xs font-bold text-white">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="font-display text-2xl leading-tight">
+                        {service.title}
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">
+                        {service.description}
+                      </p>
+                      <Link href={`/services/${service.slug ?? ""}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
+                        View Details
+                        <ArrowUpRight className="size-4" />
+                      </Link>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
             </motion.div>
-          </section>
+          </div>
+        </section>
 
-          <section className="bg-white py-20">
-            <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <section className="overflow-hidden bg-slate-900 py-6 text-white shadow-[0_18px_55px_rgba(2,6,23,0.18)]">
+          <motion.div
+            aria-hidden="true"
+            animate={enableMotion ? { x: ["0%", "-50%"] } : undefined}
+            transition={enableMotion ? { duration: 26, repeat: Infinity, ease: "linear" } : undefined}
+            className="flex w-max gap-8 whitespace-nowrap"
+          >
+            {[...marqueeTerms, ...marqueeTerms, ...marqueeTerms].map((term, index) => (
+              <span key={`${term}-${index}`} className="inline-flex items-center gap-8 font-display text-3xl uppercase text-white">
+                {term}
+                <Sparkles className="size-6 text-teal-300" />
+              </span>
+            ))}
+          </motion.div>
+        </section>
+
+        <section id="about" className="bg-white/90 py-20 shadow-[0_18px_55px_rgba(15,23,42,0.04)]">
+          <div className="mx-auto w-full max-w-7xl px-5 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Why Digital Twin Studios
+                <p className="text-xs font-bold uppercase tracking-[0.26em] text-teal-700">
+                  Measuring Our Success Through Your Growth
                 </p>
-                <h2 className="mt-4 font-display text-3xl text-slate-950 sm:text-4xl">
-                  Beam-first coordination with a minimal, accurate workflow.
+                <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+                  Business growth powered by accurate models and faster
+                  coordination cycles.
                 </h2>
-                <p className="mt-4 text-slate-600">
-                  We focus on beam-driven coordination and clean modeling so
-                  teams can fabricate with confidence.
+                <p className="mt-5 text-slate-600">
+                  Digital Twin Studio focuses on outcomes that matter: fewer
+                  unresolved clashes, cleaner handovers, faster model reviews,
+                  and dependable documentation for teams under construction
+                  pressure.
                 </p>
-                <ul className="mt-6 space-y-3 text-sm text-slate-600">
-                  {highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
-                    >
-                      {item}
-                    </li>
+                <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
+                  {stats.map((stat) => (
+                    <div key={stat.label} className="bg-slate-50 p-5">
+                      <p className="font-display text-4xl text-slate-900">{stat.value}</p>
+                      <p className="mt-1 text-sm text-slate-600">{stat.label}</p>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
-              <div className="relative">
-                <motion.div
-                  initial={enableMotion ? { opacity: 0, scale: 0.96 } : false}
-                  whileInView={enableMotion ? { opacity: 1, scale: 1 } : undefined}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                  className="relative overflow-hidden rounded-[28px] border border-slate-200 bg-slate-100 shadow-xl"
-                >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="relative min-h-105 overflow-hidden rounded-[28px]">
                   <Image
                     src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1200&q=80"
-                    alt="BIM planning"
-                    width={1200}
-                    height={900}
-                    className="h-[360px] w-full object-cover"
+                    alt="Construction model review"
+                    fill
+                    sizes="(min-width: 1024px) 26vw, 100vw"
+                    className="object-cover"
                   />
-                </motion.div>
+                </div>
+                <div className="space-y-5 pt-10">
+                  {highlights.map((item) => (
+                    <div key={item} className="rounded-2xl border border-teal-100 bg-teal-50/70 p-5">
+                      <p className="text-sm leading-6 text-slate-700">{item}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="process" className="mx-auto w-full max-w-6xl px-6 py-20">
-            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Process
-                </p>
-                <h2 className="mt-4 font-display text-3xl text-slate-950 sm:text-4xl">
-                  Transparent steps with measurable outcomes.
-                </h2>
-                <p className="mt-4 text-slate-600">
-                  Weekly model reviews, clash reports, and documented handover.
-                </p>
-              </div>
-              <div className="space-y-4">
-                {process.map((step, index) => (
-                  <div
-                    key={step.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-5"
-                  >
-                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                      Step {index + 1}
-                    </p>
-                    <h3 className="mt-2 text-lg font-semibold text-slate-950">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-600">
-                      {step.description}
-                    </p>
+        <section id="process" className="bg-transparent py-20">
+          <div className="mx-auto w-full max-w-7xl px-5 lg:px-8">
+            <SectionHeading
+              eyebrow="How We Work"
+              title="Transparent steps with measurable outcomes."
+              text="Weekly model reviews, clash reports, issue tracking, and documented handover keep every stakeholder aligned."
+            />
+            <div className="mt-10 grid gap-5 lg:grid-cols-4">
+              {process.map((step, index) => (
+                <article key={step.title} className="rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
+                  <p className="font-display text-5xl text-teal-600">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-8 font-display text-2xl">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#667064]">
+                    {step.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white/90 py-20 shadow-[0_18px_50px_rgba(15,23,42,0.04)]">
+          <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+            <SectionHeading
+              eyebrow="Project Types"
+              title="Built for construction environments where coordination cannot slip."
+              text="Our BIM and digital twin workflows support new construction, retrofits, and asset handover across demanding sectors."
+            />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {sectors.map((sector) => (
+                <div key={sector} className="flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-3 shadow-sm">
+                  <Building2 className="size-4 text-teal-700" />
+                  <span className="text-sm font-medium text-slate-700">{sector}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="bg-transparent py-20">
+          <div className="mx-auto w-full max-w-7xl px-5 lg:px-8">
+            <SectionHeading
+              eyebrow="Case Studies"
+              title="Digital twin outputs stakeholders can trust."
+              text="Federated models, clash dashboards, shop drawing packages, and as-built BIM workflows delivered with clean documentation."
+            />
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {projects.map((project) => (
+                <article key={project.title} className="group overflow-hidden rounded-[28px] bg-white shadow-[0_20px_55px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
+                  <div className="relative h-64">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
                   </div>
-                ))}
-              </div>
+                  <div className="p-6">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700">
+                      {project.meta}
+                    </p>
+                    <h3 className="mt-3 font-display text-3xl leading-tight">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-600">
+                      {project.description}
+                    </p>
+                    <Link href="/contact-us" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
+                      View
+                      <ArrowUpRight className="size-4" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="border-t border-slate-100 bg-slate-50 py-20">
-            <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <h2 className="font-display text-3xl text-slate-950 sm:text-4xl">
-                  Digital twin outputs stakeholders can trust.
-                </h2>
-                <p className="mt-4 text-slate-600">
-                  Federated models, clash dashboards, and shop drawing packages
-                  delivered on schedule.
-                </p>
-              </div>
-              <div className="flex flex-col gap-3">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <p className="text-sm text-slate-600">
-                    Weekly coordination dashboards
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <p className="text-sm text-slate-600">
-                    LOD 350+ structural packages
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <p className="text-sm text-slate-600">
-                    As-built models for handover
-                  </p>
-                </div>
-              </div>
+        <section id="faq" className="bg-white/90 py-20 shadow-[0_18px_50px_rgba(15,23,42,0.04)]">
+          <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#818879]">
+                General Questions
+              </p>
+              <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+                Answers before we start modeling.
+              </h2>
             </div>
-          </section>
-
-          <section id="contact" className="bg-white py-20">
-            <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Contact
-                </p>
-                <h2 className="mt-4 font-display text-3xl text-slate-950 sm:text-4xl">
-                  Ready to model smarter?
-                </h2>
-                <p className="mt-4 text-slate-600">
-                  Share your project details and we will suggest the right BIM
-                  strategy for beams, MEP, and coordination.
-                </p>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link
-                    href="mailto:hello@digitaltwinstudios.com"
-                    className={cn(
-                      buttonVariants(),
-                      "bg-slate-950 text-white"
-                    )}
-                  >
-                    hello@digitaltwinstudios.com
-                  </Link>
-                  <Link
-                    href="tel:+10000000000"
-                    className={buttonVariants({ variant: "outline" })}
-                  >
-                    +1 (000) 000-0000
-                  </Link>
-                </div>
-              </div>
-              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                  Follow
-                </p>
-                <div className="mt-4 flex flex-col gap-4 text-sm">
-                  <Link
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-slate-300"
-                    href="https://www.instagram.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Instagram
-                    <span className="text-slate-400">/digitaltwinstudios</span>
-                  </Link>
-                  <Link
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-slate-300"
-                    href="https://www.linkedin.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    LinkedIn
-                    <span className="text-slate-400">/company/dts</span>
-                  </Link>
-                  <Link
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-slate-300"
-                    href="https://twitter.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Twitter
-                    <span className="text-slate-400">@digitaltwinstudios</span>
-                  </Link>
-                </div>
-              </div>
+            <div className="space-y-3">
+              {faqs.map((faq, index) => (
+                <details key={faq.question} className="group rounded-[24px] border border-slate-200 bg-slate-50 p-5 shadow-sm" open={index === 0}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl">
+                    <span>{faq.question}</span>
+                    <CircleHelp className="size-5 shrink-0 text-teal-700" />
+                  </summary>
+                  <p className="mt-4 text-sm leading-6 text-slate-600">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
             </div>
-          </section>
-        </main>
-      </div>
+          </div>
+        </section>
 
-      <footer className="border-t border-slate-100 py-10 text-slate-500">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 text-sm md:flex-row md:items-center md:justify-between">
-          <p>Digital Twin Studios. All rights reserved.</p>
-          <p>Images sourced from Unsplash.</p>
-        </div>
-      </footer>
+        
+      </main>
+
+    </SiteShell>
+  );
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="max-w-3xl">
+      <p className="text-xs font-bold uppercase tracking-[0.26em] text-teal-700">
+        {eyebrow}
+      </p>
+      <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+        {title}
+      </h2>
+      <p className="mt-4 text-base leading-7 text-slate-600">{text}</p>
     </div>
   );
 }

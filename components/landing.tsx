@@ -1,5 +1,15 @@
 import LandingClient from "@/components/landing-client";
-import { highlights, process, services, stats } from "@/lib/landing-data";
+import {
+  clients,
+  faqs,
+  highlights,
+  marqueeTerms,
+  process,
+  projects,
+  sectors,
+  services,
+  stats,
+} from "@/lib/landing-data";
 
 export default function Landing() {
   return (
@@ -8,6 +18,11 @@ export default function Landing() {
       stats={stats}
       process={process}
       highlights={highlights}
+      sectors={sectors}
+      projects={projects}
+      clients={clients}
+      marqueeTerms={marqueeTerms}
+      faqs={faqs}
     />
   );
 }
